@@ -29,3 +29,14 @@ variable "db_master_password" {
   type        = string
   sensitive   = true
 }
+
+variable "gitops_repo_url" {
+  description = "Git repository URL for quickmunch-gitops (e.g. https://github.com/sefaul-islam/QuickMunch-GitOps.git)"
+  type        = string
+}
+
+variable "gitops_path" {
+  description = "Path inside quickmunch-gitops for Argo CD root Applications"
+  type        = string
+  default     = "apps"
+}

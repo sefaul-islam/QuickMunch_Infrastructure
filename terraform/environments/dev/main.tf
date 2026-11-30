@@ -60,3 +60,15 @@ module "database" {
   rds_security_group_id = module.security.rds_security_group_id
   db_master_password    = var.db_master_password
 }
+
+module "compute" {
+  source = "../../modules/compute"
+
+  project_name              = var.project_name
+  environment               = var.environment
+  public_subnet_id          = module.networking.public_subnet_id
+  k3s_security_group_id     = module.security.k3s_security_group_id
+  ec2_instance_profile_name = module.security.ec2_instance_profile_name
+  gitops_repo_url           = var.gitops_repo_url
+  gitops_path               = var.gitops_path
+}
