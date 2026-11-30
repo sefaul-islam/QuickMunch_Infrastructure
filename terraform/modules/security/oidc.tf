@@ -22,7 +22,10 @@ data "aws_iam_policy_document" "github_frontend_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_frontend_repo}:ref:refs/heads/main"]
+      values = [
+        "repo:${var.github_frontend_repo}:ref:refs/heads/main",
+        "repo:sefaul-islam@179878098/QuickMunch@1370142191:ref:refs/heads/main",
+      ]
     }
   }
 }
