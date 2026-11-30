@@ -33,10 +33,11 @@ variable "db_master_password" {
 variable "gitops_repo_url" {
   description = "Git repository URL for quickmunch-gitops (e.g. https://github.com/sefaul-islam/QuickMunch-GitOps.git)"
   type        = string
+  default = "https://github.com/sefaul-islam/QuickMunch-GitOps.git"
 }
 
 variable "gitops_path" {
   description = "Path inside quickmunch-gitops for Argo CD root Applications"
   type        = string
-  default     = "apps"
+  default     = "bootstrap/prod-apps"
 }

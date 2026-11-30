@@ -49,5 +49,5 @@ variable "gitops_target_revision" {
 variable "gitops_path" {
   description = "Path inside quickmunch-gitops containing root Argo CD Applications"
   type        = string
-  default     = "apps"
+  default     = "bootstrap/prod-apps"
 }

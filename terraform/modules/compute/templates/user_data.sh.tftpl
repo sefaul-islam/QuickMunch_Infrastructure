@@ -2,11 +2,11 @@
 set -euo pipefail
 exec > >(tee -a /var/log/quickmunch-bootstrap.log) 2>&1
 
-echo "=== [1/6] Installing base utilities & postgresql-client ==="
+echo "=== [1/7] Installing base utilities & postgresql-client ==="
 apt-get update -y
 apt-get install -y curl jq ca-certificates postgresql-client
 
-echo "=== [2/6] Installing k3s ==="
+echo "=== [2/7] Installing k3s ==="
 curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --write-kubeconfig-mode 644" sh -
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 
@@ -15,25 +15,33 @@ until kubectl wait --for=condition=Ready node --all --timeout=10s; do
   sleep 5
 done
 
-echo "=== [3/6] Installing Helm 3 ==="
+echo "=== [3/7] Installing Helm 3 ==="
 curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 
-echo "=== [4/6] Installing External Secrets Operator (ESO) ==="
+echo "=== [4/7] Installing External Secrets Operator (ESO) ==="
 helm repo add external-secrets https://charts.external-secrets.io
+helm repo add jetstack https://charts.jetstack.io
 helm repo update
 helm upgrade --install external-secrets external-secrets/external-secrets \
   --namespace external-secrets \
   --create-namespace \
   --wait
 
-echo "=== [5/6] Installing Argo CD ==="
+echo "=== [5/7] Installing cert-manager ==="
+helm upgrade --install cert-manager jetstack/cert-manager \
+  --namespace cert-manager \
+  --create-namespace \
+  --set crds.enabled=true \
+  --wait
+
+echo "=== [6/7] Installing Argo CD ==="
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply --server-side -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 
 kubectl -n argocd rollout status deployment/argocd-server --timeout=300s
 kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=300s
 
-echo "=== [6/6] Registering Argo CD root Application ==="
+echo "=== [7/7] Registering Argo CD root Application ==="
 if [ -n "${gitops_repo_url}" ]; then
   cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1

@@ -2,15 +2,20 @@ locals {
   ssm_prefix = "/${var.project_name}/${var.environment}"
 
   ssm_secret_names = toset([
+    "db/user-service-username",
     "db/user-service-password",
+    "db/restaurant-service-username",
     "db/restaurant-service-password",
+    "db/order-service-username",
     "db/order-service-password",
+    "db/keycloak-username",
     "db/keycloak-password",
+    "keycloak/admin-username",
     "keycloak/admin-password",
     "keycloak/restaurant-service-client-secret",
     "keycloak/order-service-client-secret",
+    "rabbitmq/username",
     "rabbitmq/password",
-    "redis/password",
     "smtp/username",
     "smtp/password",
   ])
