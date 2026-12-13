@@ -36,7 +36,7 @@ output "media_s3_bucket" {
 }
 
 output "media_cloudfront_domain" {
-  description = "Use https://<domain> as VITE_S3_BASE_URL"
+  description = "Use https://<domain> as VITE_MEDIA_BASE_URL"
   value       = module.cdn.media_domain_name
 }
 
