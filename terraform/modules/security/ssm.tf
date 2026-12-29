@@ -10,15 +10,12 @@ locals {
     "db/order-service-password",
     "db/payment-service-username",
     "db/payment-service-password",
-    "db/delivery-service-username",
-    "db/delivery-service-password",
     "db/keycloak-username",
     "db/keycloak-password",
     "keycloak/admin-username",
     "keycloak/admin-password",
     "keycloak/restaurant-service-client-secret",
     "keycloak/order-service-client-secret",
-    "keycloak/delivery-service-client-secret",
     "rabbitmq/username",
     "rabbitmq/password",
     "redis/password",
@@ -26,7 +23,6 @@ locals {
     "smtp/password",
     "sslcommerz/store-id",
     "sslcommerz/store-password",
-    "google-maps/api-key",
   ])
 }
 

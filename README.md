@@ -59,7 +59,7 @@ The [EC2 bootstrap script](terraform/modules/compute/templates/user_data.sh.tftp
 | `quickmunch-platform` | The `quickmunch` namespace, the `aws-ssm-store` ClusterSecretStore, and a Let's Encrypt ClusterIssuer for Traefik HTTP-01 challenges |
 | `quickmunch-secrets` | ExternalSecrets that read AWS Parameter Store and create Kubernetes Secrets |
 | `quickmunch-data-services` | Redis for caching, RabbitMQ for asynchronous messages, and Keycloak for authentication. A post-sync job loads the `quickmunch` Keycloak realm and clients. |
-| `quickmunch-backend-apps` | API gateway, user, restaurant, order, payment, delivery, and notification services, plus the API ingress and shared configuration |
+| `quickmunch-backend-apps` | API gateway, user, restaurant, order, payment, and notification services, plus the API ingress and shared configuration |
 
 ## Provision the dev environment
 
@@ -105,7 +105,6 @@ FROM (VALUES
   ('quickmunch_restaurants'),
   ('quickmunch_orders'),
   ('quickmunch_payments'),
-  ('quickmunch_deliveries'),
   ('keycloakdb')
 ) AS required(db)
 WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = db)
@@ -123,15 +122,13 @@ Terraform initializes [SecureString parameters](terraform/modules/security/ssm.t
 | `db/restaurant-service-username`, `db/restaurant-service-password` | Restaurant service on `quickmunch_restaurants` |
 | `db/order-service-username`, `db/order-service-password` | Order service on `quickmunch_orders` |
 | `db/payment-service-username`, `db/payment-service-password` | Payment service on `quickmunch_payments` |
-| `db/delivery-service-username`, `db/delivery-service-password` | Delivery service on `quickmunch_deliveries` |
 | `db/keycloak-username`, `db/keycloak-password` | Keycloak on `keycloakdb` |
 | `keycloak/admin-username`, `keycloak/admin-password` | Keycloak bootstrap admin and realm configuration job |
 | `keycloak/restaurant-service-client-secret`, `keycloak/order-service-client-secret` | Keycloak service clients, realm configuration job, and service authentication |
 | `rabbitmq/username`, `rabbitmq/password` | RabbitMQ and the services that publish or consume messages |
-| `redis/password` | Redis (`--requirepass`) and services using Redis (`restaurant-service`, `delivery-service`) |
+| `redis/password` | Redis (`--requirepass`) and `restaurant-service` |
 | `smtp/username`, `smtp/password` | Notification service's SMTP account |
 | `sslcommerz/store-id`, `sslcommerz/store-password` | Payment service's SSLCommerz gateway credentials |
-| `google-maps/api-key` | Optional Google Maps Places & Geocoding API key for `delivery-service` (leave as `CHANGE_ME_OUT_OF_BAND` or unset to fall back to OpenStreetMap Nominatim) |
 
 From your workstation, use the following Bash function once per key with AWS credentials that can update Parameter Store. The function uses a hidden prompt and streams the value to the AWS CLI through standard input.
 
