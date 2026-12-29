@@ -50,6 +50,13 @@ module "security" {
   frontend_bucket_arn       = module.storage.frontend_bucket_arn
   frontend_distribution_arn = module.cdn.frontend_distribution_arn
   media_bucket_arn          = module.storage.media_bucket_arn
+  db_master_username        = var.db_master_username
+  db_master_password        = var.db_master_password
+  smtp_username             = var.smtp_username
+  smtp_password             = var.smtp_password
+  sslcommerz_store_id       = var.sslcommerz_store_id
+  sslcommerz_store_password = var.sslcommerz_store_password
+  
 }
 module "database" {
   source = "../../modules/database"
@@ -59,6 +66,7 @@ module "database" {
   private_subnet_ids    = module.networking.private_subnet_ids
   rds_security_group_id = module.security.rds_security_group_id
   db_master_password    = var.db_master_password
+  db_master_username    = var.db_master_username
 }
 
 module "compute" {
@@ -71,4 +79,5 @@ module "compute" {
   ec2_instance_profile_name = module.security.ec2_instance_profile_name
   gitops_repo_url           = var.gitops_repo_url
   gitops_path               = var.gitops_path
+  depends_on = [module.database, module.security]
 }

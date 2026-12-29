@@ -30,6 +30,38 @@ variable "db_master_password" {
   sensitive   = true
 }
 
+variable "db_master_username" {
+  description = "Master username for RDS PostgreSQL"
+  type        = string
+  default     = "postgres"
+}
+
+variable "smtp_username" {
+  description = "SMTP username for notification-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "smtp_password" {
+  description = "SMTP password for notification-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "sslcommerz_store_id" {
+  description = "SSLCommerz store ID for payment-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "sslcommerz_store_password" {
+  description = "SSLCommerz store password for payment-service"
+  type        = string
+  sensitive   = true
+}
+
+
+
 variable "gitops_repo_url" {
   description = "Git repository URL for quickmunch-gitops (e.g. https://github.com/sefaul-islam/QuickMunch-GitOps.git)"
   type        = string

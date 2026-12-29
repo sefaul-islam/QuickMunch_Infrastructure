@@ -35,3 +35,38 @@ variable "media_bucket_arn" {
   description = "ARN of the media S3 bucket for restaurant-service presigned URLs"
   type        = string
 }
+variable "db_master_username" {
+  description = "Master username for RDS PostgreSQL"
+  type        = string
+  default     = "postgres"
+}
+
+variable "db_master_password" {
+  description = "Master password for RDS PostgreSQL"
+  type        = string
+  sensitive   = true
+}
+
+variable "smtp_username" {
+  description = "SMTP username for notification-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "smtp_password" {
+  description = "SMTP password/app password for notification-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "sslcommerz_store_id" {
+  description = "SSLCommerz store ID for payment-service"
+  type        = string
+  sensitive   = true
+}
+
+variable "sslcommerz_store_password" {
+  description = "SSLCommerz store password for payment-service"
+  type        = string
+  sensitive   = true
+}

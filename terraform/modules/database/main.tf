@@ -40,3 +40,10 @@ resource "aws_db_instance" "postgres" {
     Name = "${var.project_name}-${var.environment}-postgres"
   }
 }
+
+resource "aws_ssm_parameter" "db_host" {
+  name        = "/${var.project_name}/${var.environment}/db/host"
+  description = "QuickMunch ${var.environment} RDS PostgreSQL hostname"
+  type        = "String"
+  value       = aws_db_instance.postgres.address
+}
